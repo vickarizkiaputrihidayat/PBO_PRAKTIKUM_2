@@ -1,15 +1,15 @@
 <?php
-
 namespace Pbo\Marketplace;
-trait Produk {
 
-    //property
+trait produk {
+
+    // property
     private string $kode;
     private string $nama;
     private int $harga;
     private int $stok;
 
-    //constant
+    // constant
     public const PAJAK = 0.11;
 
     public function __construct($kode, $nama, $harga, $stok) {
@@ -19,7 +19,7 @@ trait Produk {
         $this->stok = $stok;
     }
 
-    //getter
+    // getter
     public function getKode() {
         return $this->kode;
     }
@@ -36,7 +36,7 @@ trait Produk {
         return $this->stok;
     }
 
-    //setter
+    // setter
     public function setKode($kode) {
         $this->kode = $kode;
     }
@@ -54,11 +54,10 @@ trait Produk {
     }
 
     public function pajak() {
-        return self::PAJAK * 100; //11%
+        return self::PAJAK * 100;
     }
 
     public function total() {
         return $this->harga + ($this->harga * self::PAJAK);
     }
-
 }
